@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BADAK V2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+.container{max-width:450px;margin:auto;padding:20px}
+.card{background:#171717;padding:18px;border-radius:15px;margin:12px 0;border:1px solid #333}
+h1{color:#ff3030;text-align:center}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:0}
+input{background:#292929;color:white}
+button{background:#d92323;color:white;font-weight:bold}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#202020;padding:20px;text-align:center;border-radius:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div id="login" class="card">
+<h1>🦏 BADAK V2</h1>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="masuk()">LOGIN</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h1>BADAK V2</h1>
+<p>Selamat datang di dashboard!</p>
+</div>
+
+<div class="card">
+<h3>MENU TOOLS</h3>
+<div class="menu">
+<div class="item" onclick="qr()">QR GENERATOR</div>
+<div class="item" onclick="kalkulator()">KALKULATOR</div>
+<div class="item" onclick="info()">INFO PERANGKAT</div>
+<div class="item" onclick="catatan()">CATATAN</div>
+</div>
+
+<div id="hasil" class="card"></div>
+<button onclick="keluar()">LOGOUT</button>
+</div>
+
+</div>
+
+<script>
+function masuk(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="badak" && p==="v2demo"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}else{
+alert("Username atau password salah!");
+}
+}
+
+function keluar(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+
+function qr(){
+document.getElementById("hasil").innerHTML=`
+<h3>QR GENERATOR</h3>
+<input id="qrtext" placeholder="Masukkan teks/link">
+<button onclick="buatQR()">GENERATE</button>
+<div id="qrhasil"></div>`;
+}
+
+function buatQR(){
+let teks=document.getElementById("qrtext").value;
+if(!teks)return alert("Masukkan teks terlebih dahulu");
+document.getElementById("qrhasil").innerHTML=
+'<img width="200" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(teks)+'">';
+}
+
+function kalkulator(){
+document.getElementById("hasil").innerHTML=`
+<h3>KALKULATOR</h3>
+<input id="angka" placeholder="Contoh 20+5">
+<button onclick="hitung()">HITUNG</button>
+<p id="jawaban"></p>`;
+}
+
+function hitung(){
+let x=document.getElementById("angka").value;
+if(!/^[0-9+*/(). -]+$/.test(x))return alert("Input tidak valid");
+document.getElementById("jawaban").innerText="Hasil: "+Function("return "+x)();
+}
+
+function info(){
+document.getElementById("hasil").innerHTML=
+"<h3>INFO PERANGKAT</h3><p>"+navigator.userAgent+"</p>";
+}
+
+function catatan(){
+document.getElementById("hasil").innerHTML=`
+<h3>CATATAN</h3>
+<textarea id="note" style="width:100%;height:120px"></textarea>
+<button onclick="simpan()">SIMPAN</button>`;
+document.getElementById("note").value=localStorage.getItem("catatan")||"";
+}
+
+function simpan(){
+localStorage.setItem("catatan",document.getElementById("note").value);
+alert("Catatan tersimpan!");
+}
+</script>
+</body>
+</html>
